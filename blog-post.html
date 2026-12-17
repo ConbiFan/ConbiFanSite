@@ -3,217 +3,58 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" href="favicon.ico" type="image/x-icon" />
-  <link rel="apple-touch-icon" href="favicon.png" />
-  <title>Conbi Fan - Blog</title>
-  <link rel="stylesheet" href="site-interactions.css" />
-
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <title>Conbi Fan - Blog Post</title>
+  <link rel="stylesheet" href="site-interactions.css">
   <style>
     :root {
-      --cf-accent: #6366f1;
-      --cf-accent-soft: rgba(99, 102, 241, 0.2);
+      --bg: #09111f;
+      --panel: rgba(15, 23, 42, 0.84);
+      --border: rgba(148, 163, 184, 0.18);
+      --accent: #38bdf8;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
     }
-
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #0f1220;
-      color: #eaeaf0;
+      color: var(--text);
+      background: radial-gradient(circle at top, rgba(56, 189, 248, 0.2), transparent 28%), linear-gradient(180deg, #0a1326, var(--bg));
     }
-
-    header {
-      padding: 40px 24px;
-      text-align: center;
-      background: linear-gradient(135deg, #3b82f6, #6366f1);
-    }
-
-    header h1 {
-      margin: 0;
-      font-size: 2rem;
-    }
-
-    main {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 32px 24px;
-    }
-
-    a {
-      color: #93c5fd;
-      text-decoration: none;
-    }
-
-    .back {
-      margin-top: 0;
-    }
-
-    #post {
-      background: #1b1f3a;
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-    }
-
-    #post-title {
-      margin: 0 0 8px;
-      font-size: 1.8rem;
-      line-height: 1.35;
-    }
-
-    .post-date {
-      margin: 0 0 20px;
-      font-size: 0.9rem;
-      opacity: 0.7;
-    }
-
-    .post-body {
-      white-space: pre-wrap;
-      line-height: 1.85;
-      overflow-wrap: anywhere;
-    }
-
-    #engagement {
-      margin-top: 24px;
-    }
-
-    .status {
-      opacity: 0.8;
-    }
-
-    footer {
-      text-align: center;
-      padding: 24px;
-      background: #0b0e1a;
-      font-size: 0.9rem;
-      opacity: 0.7;
-    }
+    a { color: #bae6fd; text-decoration: none; }
+    main { width: min(920px, 100%); margin: 0 auto; padding: 48px 24px 64px; }
+    .status { margin: 0 0 18px; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--border); background: rgba(15, 23, 42, 0.7); color: var(--muted); }
+    footer { padding: 24px; text-align: center; color: var(--muted); background: rgba(2, 6, 23, 0.44); }
+    .footer-links { margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 18px; font-size: 0.92rem; }
+    .footer-links a { color: #bae6fd; }
+    /* blog.js が生成する記事詳細のスタイル */
+    .blog-post--detail .blog-post__title { font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.2; margin: 0 0 12px; color: #f8fafc; }
+    .blog-post--detail .blog-post__meta { color: var(--muted); font-size: 0.92rem; margin: 0 0 24px; }
+    .blog-post--detail .blog-post__summary { color: #e0f2fe; font-weight: 700; line-height: 1.7; white-space: pre-wrap; margin: 0 0 24px; padding: 16px; border-radius: 16px; background: rgba(56, 189, 248, 0.08); border: 1px solid var(--border); }
+    .blog-post--detail .blog-post__body { line-height: 1.9; white-space: pre-wrap; word-break: break-word; margin: 0 0 32px; }
+    .blog-post--detail .blog-post__image { display: block; width: 100%; margin: 24px 0; border-radius: 18px; border: 1px solid var(--border); object-fit: cover; }
   </style>
 </head>
 <body>
+  <main>
+    <p class="status" data-blog-post-status>読み込んでいます...</p>
+    <div data-blog-post-article></div>
+    <p style="margin-top: 24px;"><a href="blog.html">← ブログ一覧へ戻る</a></p>
+  </main>
 
-<header>
-  <h1>Blog</h1>
-</header>
+  <footer>
+    © 2026 Conbi Fan
+    <div class="footer-links">
+      <a href="index.html">ホーム</a>
+      <a href="blog.html">ブログ</a>
+      <a href="rules.html">コメントルール</a>
+    </div>
+  </footer>
 
-<main>
-  <p class="back"><a href="blog.html">← ブログ一覧に戻る</a></p>
-
-  <p id="status" class="status">読み込んでいます...</p>
-
-  <article id="post" hidden>
-    <h1 id="post-title"></h1>
-    <p id="post-date" class="post-date"></p>
-    <div id="post-body" class="post-body"></div>
-    <div id="engagement"></div>
-  </article>
-</main>
-
-<footer>
-  © 2026 Conbi Fan
-</footer>
-
-<script src="site-interactions-config.js"></script>
-<script type="module" src="site-interactions.js"></script>
-<script type="module">
-import { getClient } from "./site-interactions.js";
-
-const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const params = new URLSearchParams(location.search);
-const postId = params.get("id");
-const status = document.getElementById("status");
-const postElement = document.getElementById("post");
-const titleElement = document.getElementById("post-title");
-const dateElement = document.getElementById("post-date");
-const bodyElement = document.getElementById("post-body");
-const engagementElement = document.getElementById("engagement");
-const dateFormatter = new Intl.DateTimeFormat("ja-JP", {
-  dateStyle: "long",
-  timeStyle: "short"
-});
-
-function formatDate(value) {
-  try {
-    return dateFormatter.format(new Date(value));
-  } catch (error) {
-    return "";
-  }
-}
-
-function showError(message) {
-  postElement.hidden = true;
-  status.hidden = false;
-  status.textContent = message;
-}
-
-function renderPost(post) {
-  status.hidden = true;
-  postElement.hidden = false;
-
-  document.title = post.title + " - Conbi Fan";
-  titleElement.textContent = post.title;
-  dateElement.textContent = formatDate(post.created_at);
-  bodyElement.textContent = post.body;
-
-  const options = {
-    id: "blog-" + post.id,
-    itemLabel: "ブログ: " + post.title,
-    formLabel: "「" + post.title + "」へのコメント",
-    placeholder: "この記事のご感想をご入力ください",
-    metaText: "記事への感想を残せます",
-    note: "コメントといいねは共有保存されます。通報は owner 側の一覧へ送信されます。"
-  };
-
-  if (window.CfInteractions && typeof window.CfInteractions.mountEntry === "function") {
-    window.CfInteractions.mountEntry(engagementElement, options);
-    return;
-  }
-
-  engagementElement.dataset.entryEngagement = options.id;
-  engagementElement.dataset.itemLabel = options.itemLabel;
-  engagementElement.dataset.formLabel = options.formLabel;
-  engagementElement.dataset.commentPlaceholder = options.placeholder;
-  engagementElement.dataset.metaText = options.metaText;
-  engagementElement.dataset.engagementNote = options.note;
-}
-
-async function loadPost() {
-  if (!postId || !UUID_PATTERN.test(postId)) {
-    showError("記事が見つからない。URL を確認して。");
-    return;
-  }
-
-  try {
-    const client = await getClient();
-
-    if (!client) {
-      showError("Supabase の設定が読み込めなかった。");
-      return;
-    }
-
-    const result = await client
-      .from("blog_posts")
-      .select("id, title, body, created_at, updated_at")
-      .eq("id", postId)
-      .eq("published", true)
-      .maybeSingle();
-
-    if (result.error) {
-      throw result.error;
-    }
-
-    if (!result.data) {
-      showError("記事が見つからない。削除されたか、非公開かもしれない。");
-      return;
-    }
-
-    renderPost(result.data);
-  } catch (error) {
-    showError("記事の読み込みに失敗した: " + String(error.message || error));
-  }
-}
-
-loadPost();
-</script>
-
+  <script src="site-interactions-config.js"></script>
+  <script type="module" src="site-interactions.js"></script>
+  <script type="module" src="blog.js"></script>
 </body>
 </html>

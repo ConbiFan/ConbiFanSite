@@ -3,207 +3,191 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" href="favicon.ico" type="image/x-icon" />
-  <link rel="apple-touch-icon" href="favicon.png" />
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="favicon.png">
   <title>Conbi Fan - Blog</title>
-  <link rel="stylesheet" href="site-interactions.css" />
-
+  <link rel="stylesheet" href="site-interactions.css">
   <style>
     :root {
-      --cf-accent: #6366f1;
-      --cf-accent-soft: rgba(99, 102, 241, 0.2);
+      --bg: #09111f;
+      --panel: rgba(15, 23, 42, 0.84);
+      --border: rgba(148, 163, 184, 0.18);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.18);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
     }
-
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #0f1220;
-      color: #eaeaf0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top, rgba(56, 189, 248, 0.2), transparent 28%),
+        linear-gradient(180deg, #0a1326, var(--bg));
     }
-
-    header {
-      padding: 48px 24px;
-      text-align: center;
-      background: linear-gradient(135deg, #3b82f6, #6366f1);
+    a { color: #bae6fd; text-decoration: none; }
+    .hero {
+      padding: 64px 24px 40px;
+      background:
+        linear-gradient(135deg, rgba(37, 99, 235, 0.88), rgba(14, 165, 233, 0.72)),
+        linear-gradient(180deg, rgba(15, 23, 42, 0.3), rgba(15, 23, 42, 0.12));
     }
-
-    header h1 {
-      margin: 0;
-      font-size: 2.5rem;
-    }
-
-    main {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 32px 24px;
-    }
-
-    h2 {
-      border-left: 6px solid #6366f1;
-      padding-left: 12px;
-    }
-
-    a {
-      color: #93c5fd;
-      text-decoration: none;
-    }
-
-    .post-card {
-      background: #1b1f3a;
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 20px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-    }
-
-    .post-card h2 {
-      margin: 0 0 8px;
-      font-size: 1.4rem;
-      border-left: none;
-      padding-left: 0;
-    }
-
-    .post-card h2 a {
-      color: #eaeaf0;
-    }
-
-    .post-card h2 a:hover {
-      color: #93c5fd;
-    }
-
-    .post-date {
+    .hero__inner { width: min(920px, 100%); margin: 0 auto; }
+    .eyebrow {
       margin: 0 0 12px;
-      font-size: 0.88rem;
-      opacity: 0.7;
+      color: rgba(239, 246, 255, 0.82);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
     }
-
-    .post-excerpt {
+    h1 { margin: 0; font-size: clamp(2.4rem, 6vw, 4.5rem); line-height: 1; }
+    .hero__body {
+      width: min(620px, 100%);
+      margin: 16px 0 0;
+      color: rgba(239, 246, 255, 0.86);
+      line-height: 1.8;
+    }
+    .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(2, 6, 23, 0.28);
+      color: #f8fafc;
+      font-weight: 700;
+      backdrop-filter: blur(10px);
+    }
+    main { width: min(920px, 100%); margin: 0 auto; padding: 28px 24px 64px; }
+    .status {
+      margin: 0 0 18px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--muted);
+    }
+    .posts { display: grid; gap: 18px; }
+    .blog-post {
+      padding: 22px;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      background:
+        linear-gradient(135deg, var(--accent-soft), transparent 45%),
+        var(--panel);
+      box-shadow: 0 24px 60px rgba(2, 6, 23, 0.24);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .blog-post.is-target { border-color: rgba(125, 211, 252, 0.62); transform: translateY(-2px); }
+    .blog-post__head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .blog-post__title {
       margin: 0;
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      line-height: 1.2;
+      color: #f8fafc;
+    }
+    .blog-post__permalink { color: #7dd3fc; font-size: 0.92rem; }
+    .blog-post__meta { margin: 12px 0 0; color: var(--muted); font-size: 0.92rem; }
+    .blog-post__summary {
+      margin: 16px 0 0;
+      color: #e0f2fe;
+      font-weight: 700;
+      line-height: 1.7;
+      white-space: pre-wrap;
+    }
+    .blog-post__body {
+      margin-top: 16px;
+      color: var(--text);
+      line-height: 1.9;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .blog-post__image {
+      display: block;
+      width: 100%;
+      margin-top: 18px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: rgba(2, 6, 23, 0.38);
+      object-fit: cover;
+      box-shadow: 0 18px 42px rgba(2, 6, 23, 0.24);
+    }
+    .blog-post__engagement { margin-top: 18px; }
+    .rules-note {
+      margin-top: 22px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(8, 15, 30, 0.56);
+      color: var(--muted);
       line-height: 1.7;
     }
-
-    .status {
-      opacity: 0.8;
-    }
-
     footer {
-      text-align: center;
       padding: 24px;
-      background: #0b0e1a;
-      font-size: 0.9rem;
-      opacity: 0.7;
+      text-align: center;
+      color: var(--muted);
+      background: rgba(2, 6, 23, 0.44);
+    }
+    .footer-links {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 18px;
+      font-size: 0.92rem;
+    }
+    .footer-links a { color: #bae6fd; }
+    @media (max-width: 640px) {
+      .hero { padding: 52px 18px 34px; }
+      main { padding: 24px 18px 56px; }
+      .blog-post { padding: 18px; }
     }
   </style>
 </head>
 <body>
+  <header class="hero">
+    <div class="hero__inner">
+      <p class="eyebrow">Conbi Fan Journal</p>
+      <h1>Blog</h1>
+      <p class="hero__body">作ったものの進み具合、思いついたこと、ちょっとした記録をここにまとめるページ。公開記事だけを時系列で置いていく。コメントは各記事ごとに自由に書ける。</p>
+      <div class="hero__actions">
+        <a class="button" href="index.html">ホームへ戻る</a>
+        <a class="button" href="rules.html">コメントルール</a>
+      </div>
+    </div>
+  </header>
 
-<header>
-  <h1>Blog</h1>
-  <p>マイクラや制作のことを書いてる場所</p>
-</header>
+  <main>
+    <!-- ステータス表示エリア（必須） -->
+    <p class="status" data-blog-status>読み込んでいます...</p>
+    
+    <!-- ブログ一覧描画エリア（必須） -->
+    <div class="posts" data-blog-list></div>
+    
+    <p class="rules-note">このブログのコメントルールもサイト全体と共通。気になる場合は <a href="rules.html">コメントルール</a> を見てね。</p>
+  </main>
 
-<main>
-  <p id="status" class="status">読み込んでいます...</p>
-  <div id="post-list"></div>
+  <footer>
+    © 2026 Conbi Fan
+    <div class="footer-links">
+      <a href="index.html">ホーム</a>
+      <a href="rules.html">コメントルール</a>
+    </div>
+  </footer>
 
-  <p><a href="index.html">← ホームに戻る</a></p>
-</main>
-
-<footer>
-  © 2026 Conbi Fan
-</footer>
-
-<script src="site-interactions-config.js"></script>
-<script type="module" src="site-interactions.js"></script>
-<script type="module">
-import { getClient } from "./site-interactions.js";
-
-const list = document.getElementById("post-list");
-const status = document.getElementById("status");
-const dateFormatter = new Intl.DateTimeFormat("ja-JP", {
-  dateStyle: "long"
-});
-
-function formatDate(value) {
-  try {
-    return dateFormatter.format(new Date(value));
-  } catch (error) {
-    return "";
-  }
-}
-
-function makeExcerpt(text, max) {
-  const flat = String(text || "").replace(/\s+/g, " ").trim();
-
-  if (flat.length > max) {
-    return flat.slice(0, max) + "…";
-  }
-
-  return flat;
-}
-
-function renderPosts(posts) {
-  list.innerHTML = "";
-
-  if (!posts.length) {
-    status.textContent = "まだ記事がない。";
-    return;
-  }
-
-  status.textContent = "";
-
-  posts.forEach(function (post) {
-    const card = document.createElement("article");
-    card.className = "post-card";
-
-    const title = document.createElement("h2");
-    const link = document.createElement("a");
-    link.href = "blog-post.html?id=" + encodeURIComponent(post.id);
-    link.textContent = post.title;
-    title.appendChild(link);
-
-    const date = document.createElement("p");
-    date.className = "post-date";
-    date.textContent = formatDate(post.created_at);
-
-    const excerpt = document.createElement("p");
-    excerpt.className = "post-excerpt";
-    excerpt.textContent = makeExcerpt(post.body, 140);
-
-    card.appendChild(title);
-    card.appendChild(date);
-    card.appendChild(excerpt);
-    list.appendChild(card);
-  });
-}
-
-async function loadPosts() {
-  try {
-    const client = await getClient();
-
-    if (!client) {
-      status.textContent = "Supabase の設定が読み込めなかった。";
-      return;
-    }
-
-    const result = await client
-      .from("blog_posts")
-      .select("id, title, body, created_at, updated_at")
-      .eq("published", true)
-      .order("created_at", { ascending: false });
-
-    if (result.error) {
-      throw result.error;
-    }
-
-    renderPosts(result.data || []);
-  } catch (error) {
-    status.textContent = "記事の読み込みに失敗した: " + String(error.message || error);
-  }
-}
-
-loadPosts();
-</script>
-
+  <!-- スクリプト読み込み（必須・順序固定） -->
+  <script src="site-interactions-config.js"></script>
+  <script type="module" src="site-interactions.js"></script>
+  <script type="module" src="blog.js"></script>
 </body>
 </html>
