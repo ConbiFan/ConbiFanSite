@@ -46,7 +46,14 @@
       text-decoration: underline;
     }
 
+.cf-topbar,
+    .cf-topbar *,
+    .cf-topbar *::before,
+    .cf-topbar *::after {
+      box-sizing: border-box;
+    }
 .cf-topbar {
+      width: 100%;
       position: sticky;
       top: 0;
       z-index: 100;
