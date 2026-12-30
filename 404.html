@@ -13,10 +13,15 @@
       background: #0f1220;
       color: #eaeaf0;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       min-height: 100vh;
       text-align: center;
+    }
+    .cf-topbar {
+      width: 100%;
+      flex: 0 0 auto;
     }
     .box {
       background: #1b1f3a;
@@ -53,8 +58,25 @@
       opacity: 0.6;
     }
   </style>
+  <link rel="stylesheet" href="/topbar.css">
 </head>
 <body>
+<nav class="cf-topbar" aria-label="サイト内ナビゲーション">
+  <div class="cf-topbar__inner">
+    <a class="cf-topbar__brand" href="/index.html">
+      <img src="/favicon.png" alt="" width="26" height="26">
+      <span>Conbi Fan</span>
+    </a>
+    <div class="cf-topbar__links">
+      <a href="/index.html">ホーム</a>
+      <a href="/download.html">作品ダウンロード</a>
+      <a href="/lab.html">Lab</a>
+      <a href="/seed.html">シード値</a>
+      <a href="/blog.html">ブログ</a>
+      <a href="/donate.html">開発支援</a>
+    </div>
+  </div>
+</nav>
   <div class="box">
     <h1>404</h1>
     <p>ページが見つからないみたい。<br>URLが間違ってるか、消された可能性あり。</p>
