@@ -65,6 +65,38 @@
       color: #93c5fd;
       text-decoration: none;
     }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid #2a2f4a;
+      background: rgba(15, 18, 32, 0.92);
+      backdrop-filter: blur(8px);
+    }
+    .topbar__inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 4px 6px;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 10px 16px;
+    }
+    .topbar a {
+      padding: 6px 12px;
+      border-radius: 8px;
+      color: #eaeaf0;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .topbar a:hover {
+      background: #1b1f3a;
+    }
+    .topbar a[aria-current="page"] {
+      background: var(--cf-accent-soft);
+      color: #c7d2fe;
+    }
     .btn {
       display: inline-block;
       padding: 12px 24px;
@@ -80,6 +112,17 @@
   </style>
 </head>
 <body>
+
+<nav class="topbar" aria-label="サイト内ナビゲーション">
+  <div class="topbar__inner">
+    <a href="index.html" aria-current="page">ホーム</a>
+    <a href="download.html">ダウンロード</a>
+    <a href="lab.html">Lab</a>
+    <a href="seed.html">シード値</a>
+    <a href="blog.html">ブログ</a>
+    <a href="donate.html">開発支援</a>
+  </div>
+</nav>
 
 <header>
   <h1>Conbi Fan</h1>
@@ -119,30 +162,6 @@
       <li><a href="https://scratch.mit.edu/users/Conbi_Fan/">Scratch</a></li>
       <li><a href="https://github.com/ConbiFan">GitHub</a></li>
     </ul>
-  </section>
-
-  <section>
-    <h2>作品ダウンロード</h2>
-    <p>完成した作品はこちら。</p>
-    <a href="download.html" class="btn">ダウンロードページへ</a>
-  </section>
-
-  <section>
-    <h2>Lab</h2>
-    <p>制作中・実験中の作品はこちら。</p>
-    <a href="lab.html" class="btn">Labページへ</a>
-  </section>
-
-  <section>
-    <h2>シード値アーカイブ</h2>
-    <p>良いシード値を見たいならこちら。</p>
-    <a href="seed.html" class="btn">シード値アーカイブのページへ</a>
-  </section>
-
-  <section>
-    <h2>ブログ</h2>
-    <p>マイクラや制作のことを気まぐれに書いてる。</p>
-    <a href="blog.html" class="btn">ブログを読む</a>
   </section>
 
   <section>

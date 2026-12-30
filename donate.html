@@ -46,6 +46,44 @@
       text-decoration: underline;
     }
 
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 18, 22, 0.92);
+      backdrop-filter: blur(8px);
+    }
+
+    .topbar__inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 4px 6px;
+      width: min(900px, 100%);
+      margin: 0 auto;
+      padding: 10px 16px;
+    }
+
+    .topbar a {
+      padding: 6px 12px;
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .topbar a:hover {
+      background: var(--panel-soft);
+      text-decoration: none;
+    }
+
+    .topbar a[aria-current="page"] {
+      background: var(--accent-soft);
+      color: #b5e0c0;
+    }
+
     .hero {
       padding: 56px 20px 34px;
       border-bottom: 1px solid var(--border);
@@ -222,6 +260,17 @@
   </style>
 </head>
 <body>
+  <nav class="topbar" aria-label="サイト内ナビゲーション">
+    <div class="topbar__inner">
+      <a href="index.html">ホーム</a>
+      <a href="download.html">ダウンロード</a>
+      <a href="lab.html">Lab</a>
+      <a href="seed.html">シード値</a>
+      <a href="blog.html">ブログ</a>
+      <a href="donate.html" aria-current="page">開発支援</a>
+    </div>
+  </nav>
+
   <header class="hero">
     <div class="container">
       <p class="eyebrow">Conbi Fan Support</p>
@@ -245,7 +294,7 @@
         <span class="label">おすすめ</span>
         <h2>Xbox ギフトカードでの支援</h2>
         <p>
-          推奨の支援方法は Xbox ギフトカードです。以下の Google フォームから、ゲーマータグとギフトカードのコードを送信してください。
+          推奨の支援方法は Xbox ギフトカードです。以下の Google フォームから、ギフトカードのコードを送信してください。
         </p>
         <a class="button" href="https://forms.gle/8Usvh78p5V6Wj7ML6" target="_blank" rel="noopener noreferrer">Google フォームで送信する</a>
       </section>
