@@ -24,9 +24,8 @@
     body {
       margin: 0;
       min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
+      display: block;
+      padding: 0;
       font-family: system-ui, sans-serif;
       color: var(--text);
       background:
@@ -220,9 +219,30 @@
       background: rgba(239, 68, 68, 0.16);
       color: #fecaca;
     }
+    .cf-topbar + main {
+      margin: 24px auto;
+    }
   </style>
+  <link rel="stylesheet" href="topbar.css">
 </head>
 <body>
+<nav class="cf-topbar" aria-label="サイト内ナビゲーション">
+  <div class="cf-topbar__inner">
+    <a class="cf-topbar__brand" href="index.html">
+      <img src="favicon.png" alt="" width="26" height="26">
+      <span>Conbi Fan</span>
+    </a>
+    <div class="cf-topbar__links">
+      <a href="index.html">ホーム</a>
+      <a href="download.html">作品ダウンロード</a>
+      <a href="lab.html">Lab</a>
+      <a href="seed.html">シード値</a>
+      <a href="blog.html">ブログ</a>
+      <a href="donate.html">開発支援</a>
+    </div>
+  </div>
+</nav>
+
   <main>
     <h1>Owner Console</h1>
     <p>こちらで owner としてログインしておくと、サイト上のコメント削除と通報確認をご利用いただけます。</p>

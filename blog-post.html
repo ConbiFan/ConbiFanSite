@@ -36,8 +36,25 @@
     .blog-post--detail .blog-post__body { line-height: 1.9; white-space: pre-wrap; word-break: break-word; margin: 0 0 32px; }
     .blog-post--detail .blog-post__image { display: block; width: 100%; margin: 24px 0; border-radius: 18px; border: 1px solid var(--border); object-fit: cover; }
   </style>
+  <link rel="stylesheet" href="topbar.css">
 </head>
 <body>
+<nav class="cf-topbar" aria-label="サイト内ナビゲーション">
+  <div class="cf-topbar__inner">
+    <a class="cf-topbar__brand" href="index.html">
+      <img src="favicon.png" alt="" width="26" height="26">
+      <span>Conbi Fan</span>
+    </a>
+    <div class="cf-topbar__links">
+      <a href="index.html">ホーム</a>
+      <a href="download.html">作品ダウンロード</a>
+      <a href="lab.html">Lab</a>
+      <a href="seed.html">シード値</a>
+      <a href="blog.html">ブログ</a>
+      <a href="donate.html">開発支援</a>
+    </div>
+  </div>
+</nav>
   <main>
     <p class="status" data-blog-post-status>読み込んでいます...</p>
     <div data-blog-post-article></div>

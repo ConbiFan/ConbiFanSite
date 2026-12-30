@@ -46,44 +46,82 @@
       text-decoration: underline;
     }
 
-    .topbar {
+.cf-topbar {
       position: sticky;
       top: 0;
-      z-index: 10;
-      border-bottom: 1px solid var(--border);
-      background: rgba(15, 18, 22, 0.92);
+      z-index: 100;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(10, 14, 22, 0.94);
       backdrop-filter: blur(8px);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
-
-    .topbar__inner {
+    .cf-topbar__inner {
+      width: min(920px, 100%);
+      margin: 0 auto;
+      padding: 8px 16px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .cf-topbar__brand {
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 4px 10px !important;
+      border: 0 !important;
+      border-radius: 8px !important;
+      background: transparent !important;
+      color: #f1f5f9 !important;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.4;
+      text-decoration: none !important;
+    }
+    .cf-topbar__brand img {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      display: block;
+    }
+    .cf-topbar__links {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 4px 6px;
-      width: min(900px, 100%);
-      margin: 0 auto;
-      padding: 10px 16px;
+      gap: 4px;
     }
-
-    .topbar a {
-      padding: 6px 12px;
-      border-radius: 8px;
-      color: var(--text);
-      font-size: 0.92rem;
+    .cf-topbar__links a {
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 12px !important;
+      border: 0 !important;
+      border-radius: 8px !important;
+      background: transparent !important;
+      color: #e2e8f0 !important;
+      font-size: 0.9rem;
       font-weight: 600;
+      line-height: 1.4;
+      text-decoration: none !important;
     }
-
-    .topbar a:hover {
-      background: var(--panel-soft);
-      text-decoration: none;
+    .cf-topbar a:hover {
+      background: rgba(148, 163, 184, 0.16) !important;
+      text-decoration: none !important;
     }
-
-    .topbar a[aria-current="page"] {
-      background: var(--accent-soft);
-      color: #b5e0c0;
+    .cf-topbar a[aria-current="page"] {
+      background: rgba(76, 154, 94, 0.22) !important;
+      color: #bbf7d0 !important;
     }
-
+    @media (max-width: 640px) {
+      .cf-topbar__links a {
+        padding: 6px 9px !important;
+        font-size: 0.85rem;
+      }
+    }
+    
     .hero {
       padding: 56px 20px 34px;
       border-bottom: 1px solid var(--border);
@@ -260,16 +298,23 @@
   </style>
 </head>
 <body>
-  <nav class="topbar" aria-label="サイト内ナビゲーション">
-    <div class="topbar__inner">
+<nav class="cf-topbar" aria-label="サイト内ナビゲーション">
+  <div class="cf-topbar__inner">
+    <a class="cf-topbar__brand" href="index.html">
+      <img src="favicon.png" alt="" width="26" height="26">
+      <span>Conbi Fan</span>
+    </a>
+    <div class="cf-topbar__links">
       <a href="index.html">ホーム</a>
-      <a href="download.html">ダウンロード</a>
+      <a href="download.html">作品ダウンロード</a>
       <a href="lab.html">Lab</a>
       <a href="seed.html">シード値</a>
       <a href="blog.html">ブログ</a>
       <a href="donate.html" aria-current="page">開発支援</a>
     </div>
-  </nav>
+  </div>
+</nav>
+
 
   <header class="hero">
     <div class="container">

@@ -65,38 +65,6 @@
       color: #93c5fd;
       text-decoration: none;
     }
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      border-bottom: 1px solid #2a2f4a;
-      background: rgba(15, 18, 32, 0.92);
-      backdrop-filter: blur(8px);
-    }
-    .topbar__inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 4px 6px;
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 10px 16px;
-    }
-    .topbar a {
-      padding: 6px 12px;
-      border-radius: 8px;
-      color: #eaeaf0;
-      font-size: 0.92rem;
-      font-weight: 600;
-    }
-    .topbar a:hover {
-      background: #1b1f3a;
-    }
-    .topbar a[aria-current="page"] {
-      background: var(--cf-accent-soft);
-      color: #c7d2fe;
-    }
     .btn {
       display: inline-block;
       padding: 12px 24px;
@@ -110,17 +78,23 @@
       background: #2563eb;
     }
   </style>
+  <link rel="stylesheet" href="topbar.css">
 </head>
 <body>
-
-<nav class="topbar" aria-label="サイト内ナビゲーション">
-  <div class="topbar__inner">
-    <a href="index.html" aria-current="page">ホーム</a>
-    <a href="download.html">ダウンロード</a>
-    <a href="lab.html">Lab</a>
-    <a href="seed.html">シード値</a>
-    <a href="blog.html">ブログ</a>
-    <a href="donate.html">開発支援</a>
+<nav class="cf-topbar" aria-label="サイト内ナビゲーション">
+  <div class="cf-topbar__inner">
+    <a class="cf-topbar__brand" href="index.html">
+      <img src="favicon.png" alt="" width="26" height="26">
+      <span>Conbi Fan</span>
+    </a>
+    <div class="cf-topbar__links">
+      <a href="index.html" aria-current="page">ホーム</a>
+      <a href="download.html">作品ダウンロード</a>
+      <a href="lab.html">Lab</a>
+      <a href="seed.html">シード値</a>
+      <a href="blog.html">ブログ</a>
+      <a href="donate.html">開発支援</a>
+    </div>
   </div>
 </nav>
 
