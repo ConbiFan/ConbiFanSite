@@ -1,4 +1,8 @@
 /* 404.html の上部バーと同じ内容。変更するときは 404.html と donate.html のインラインCSSも合わせる。 */
+/* 縦スクロールバーの有無でページ幅が変わらないようにする（短いページでもバーの位置を揃える） */
+html {
+  scrollbar-gutter: stable;
+}
 .cf-topbar,
 .cf-topbar *,
 .cf-topbar *::before,
